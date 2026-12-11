@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Negotiation and resource analysis tools</title>
+<meta name="claude:search" content="A one-page site describing two separate decision-support tools for government users: a negotiation tool that tracks commitments, briefs on counterparts and forecasts moves, and a resource analysis tool that stress-tests portfolios and budgets against geopolitical scenarios. Includes a sample commitment tracker, a clickable supply chain map, and a table of AI base models to build on. Dark navy design with full-width colored section breaks, like a product overview.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--bg2:#111c42;--line:#26336a;--ink:#e9edf8;--mute:#a7b0cf;--soft:#d3d9ee;--blue:#3b4fd8;--teal:#4fc1c6;--yel:#f7e463;--red:#e8452c}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.08;margin:0}
+h2{font-size:clamp(26px,3vw,34px);font-weight:800;margin-bottom:16px}
+h3{font-size:19px;font-weight:700;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--teal)}
+.band{padding-block:clamp(36px,5vw,64px);padding-inline:max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+.alt{background:var(--bg2)}
+.src{font-size:13.5px;color:var(--mute);margin-top:26px;max-width:none}
+.src a{color:var(--mute)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{font-weight:500;color:var(--mute);text-align:left;padding:8px 14px 8px 0;border-bottom:1px solid var(--line)}
+td{padding:11px 14px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}
+b{font-weight:700;color:#fff}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+ul.plain{margin:0;padding-left:1.1em}
+ul.plain li{margin-bottom:8px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:rgba(11,20,51,.95);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
+nav .in{display:flex;gap:22px;align-items:center;height:56px;overflow-x:auto;white-space:nowrap}
+nav strong{font-family:"Red Hat Display";font-weight:800;margin-right:auto;padding-right:16px;flex:none}
+nav a{color:var(--mute);text-decoration:none;font-size:15px;flex:none}
+nav a:hover,nav a:focus-visible{color:var(--ink)}
+</style>
+<nav><div class="in"><strong>Augur</strong><a href="#negotiation">Negotiation tool</a><a href="#resources">Resource analysis tool</a><a href="#models">Models</a></div></nav>
+
+<style>
+.hero{min-height:min(78vh,720px);display:flex;flex-direction:column;justify-content:flex-end}
+.hero h1{font-size:clamp(38px,6vw,64px);font-weight:800;max-width:16ch}
+.hero .lede{font-size:clamp(17px,1.6vw,19px);color:var(--soft);margin-top:18px;max-width:60ch}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:40px;border-top:1px solid var(--line)}
+.pick a{display:block;padding:20px 24px 20px 0;color:var(--ink);text-decoration:none}
+.pick a+a{padding-left:24px;border-left:1px solid var(--line)}
+.pick strong{display:block;font:800 22px "Red Hat Display",sans-serif;margin-bottom:4px}
+.pick span{color:var(--mute);font-size:15.5px}
+.pick a:hover strong,.pick a:focus-visible strong{color:var(--teal)}
+@media(max-width:600px){.pick{grid-template-columns:minmax(0,1fr)}.pick a+a{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
+</style>
+<header class="band hero"><div class="in">
+<h1>Negotiation and resource analysis tools</h1>
+<p class="lede">Two separate decision-support tools, each built as scaffolding on an existing frontier model. The model does the reading and reasoning. Each tool supplies the data and the record of past forecasts that the model cannot see on its own.</p>
+<div class="pick">
+<a href="#negotiation"><strong>Negotiation tool</strong><span>Tracks commitments on the US-China track, briefs on the counterpart and forecasts the next move.</span></a>
+<a href="#resources"><strong>Resource analysis tool</strong><span>Runs a portfolio or budget through live geopolitical scenarios and shows what is exposed.</span></a>
+</div>
+</div></header>
+
+<style>
+.slide{min-height:min(64vh,620px);display:flex;align-items:flex-end;padding:clamp(40px,6vw,80px) max(5vw,16px)}
+.slide .in{width:100%}
+.slide h2{font-size:clamp(44px,8vw,88px);line-height:1;margin:0}
+.slide p{font-size:clamp(17px,1.7vw,20px);margin:18px 0 0;max-width:46ch}
+.s1{background:var(--blue);color:#fff}
+.s2{background:var(--teal);color:#0b1433}
+.s3{background:var(--yel);color:#0b1433}
+.s4{background:var(--red);color:#fff}
+</style>
+<section class="slide s1" id="negotiation"><div class="in">
+<h2>Negotiation tool</h2>
+<p>For the team on the US-China economic track: Treasury and USTR as leads, State in support.</p>
+</div></section>
+
+<style>
+.app{border:1px solid var(--line);background:#0e1839;margin-top:6px}
+.bar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+.bar strong{font-size:15px}
+.bar .tabs{display:flex;gap:4px;margin-left:auto}
+.bar .tabs span{font-size:13.5px;padding:5px 10px;color:var(--mute);border:1px solid transparent}
+.bar .tabs .on{color:var(--ink);border-color:var(--line);background:#16214a}
+.app table{font-size:14.5px}
+.app th,.app td{padding-inline:16px 8px}
+.st{display:inline-block;font-size:13px;padding:3px 8px;white-space:nowrap;border:1px solid}
+.st.i{color:#7fe0b5;border-color:#2e7d62}.st.c{color:var(--teal);border-color:#2b6f7a}.st.a{color:var(--yel);border-color:#7c7333}.st.b{color:#ff8a76;border-color:#8a3a2e}
+.app td small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.flag{background:#2a1a24}
+.sample{font-size:13.5px;color:var(--mute);margin:10px 0 0}
+</style>
+<section class="band"><div class="in">
+<h2>Sample view</h2>
+<div class="app">
+<div class="bar"><strong>Commitment tracker</strong><span style="color:var(--mute);font-size:14px">US-China economic track, since Busan</span><div class="tabs"><span class="on">All</span><span>Open</span><span>Readouts differ</span></div></div>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Commitment</th><th>Side</th><th>Status</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Suspend 24% additional tariff on US goods to Jan 10; 10% stays<small>Extended Nov 9</small></td><td>China</td><td><span class="st i">Implemented</span></td><td>State Council Customs Tariff Commission, via Reuters</td></tr>
+<tr><td>Pause trade and export curbs on 27 US firms to Jan 10<small>Extended Nov 9</small></td><td>China</td><td><span class="st i">Implemented</span></td><td>Commerce ministry, via Reuters</td></tr>
+<tr><td>Suspend sanctions on five US-linked units of Hanwha Ocean<small>Extended Nov 9</small></td><td>China</td><td><span class="st i">Implemented</span></td><td>Commerce ministry, via Reuters</td></tr>
+<tr><td>Buy 25 million tons of US soybeans</td><td>China</td><td><span class="st c">Confirmed</span></td><td>US Treasury, via Reuters, Sep 24</td></tr>
+<tr class="flag"><td>Buy $17 billion of other US agricultural goods<small>Washington says purchases are behind</small></td><td>China</td><td><span class="st b">Behind, per US</span></td><td>US Treasury, via Reuters, Sep 24</td></tr>
+<tr><td>Import US coal in 2027 and 2028</td><td>China</td><td><span class="st a">Announced</span></td><td>Summit outcome, via The Star, Sep 28</td></tr>
+<tr><td>Set up a channel for AI incidents; follow-up dialogue by end of November</td><td>Both</td><td><span class="st a">Announced</span></td><td>Summit outcome, via The Star, Sep 28</td></tr>
+<tr><td>Form a trade council; discuss reciprocal tariff cuts on $30 billion of goods</td><td>Both</td><td><span class="st a">Announced</span></td><td>Commerce ministry, via The Star, Sep 29</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="sample">Sample entries from public reporting, with statuses as the cited source reports them. The live tool links each row to the source document.</p>
+<p class="src">Sources: <a href="https://tribune.com.pk/story/2639445/china-extends-us-trade-truce-by-two-months">China extends US trade truce by two months</a>, Reuters via The Express Tribune, November 9, 2026; <a href="https://www.koreatimes.co.kr/world/20260924/us-china-agree-to-extend-trade-truce-by-two-months-work-on-bigger-deal-bessent-says">US, China agree to extend trade truce by two months, work on bigger deal, Bessent says</a>, Reuters via The Korea Times, September 24, 2026; <a href="https://www.thestar.com.my/business/business-news/2026/09/28/china-says-us-trade-truce-extension-creates-space-to-advance-talks">China says US trade truce extension creates space to advance talks</a>, The Star, September 28, 2026; <a href="https://www.thestar.com.my/aseanplus/aseanplus-news/2026/09/29/trade-truce-extension-advances-talks">Trade truce extension advances talks</a>, The Star, September 29, 2026.</p>
+</div></section>
+
+<style>
+.feat{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) minmax(0,1fr);gap:6px 28px;padding:18px 0;border-top:1px solid var(--line)}
+.feat:last-of-type{border-bottom:1px solid var(--line)}
+.feat h3{font-size:18px}
+.feat p{margin:0;color:var(--soft);font-size:15.5px}
+.feat .t{color:var(--mute)}
+.fhead{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) minmax(0,1fr);gap:28px;color:var(--mute);font-size:14px;padding-bottom:8px}
+@media(max-width:760px){.feat,.fhead{grid-template-columns:minmax(0,1fr)}.fhead{display:none}.feat .t::before{content:"Test: "}}
+</style>
+<section class="band alt"><div class="in">
+<h2>Features</h2>
+<div class="fhead"><span>Feature</span><span>What it does</span><span>How we test it</span></div>
+<div class="feat"><h3>Commitment tracker</h3><p>Logs every commitment by each side, tagged announced, confirmed or implemented, and flags items where the two governments' readouts differ. Sends a weekly digest of what changed.</p><p class="t">Hand-code commitments from Busan on October 30, 2025 through China's November 9, 2026 extension and compare; score each open item at January 10.</p></div>
+<div class="feat"><h3>Counterpart brief</h3><p>Summarizes the other side's interests, red lines, domestic politics and negotiating record before a round, with every claim linked to its source.</p><p class="t">Compare each brief's stated red lines with what the counterpart later accepted or refused.</p></div>
+<div class="feat"><h3>Countermeasure forecast</h3><p>Gives dated probabilities for the next move, such as an entity listing, export control or mineral licensing change. Base rates from past moves set the starting odds and the model adjusts them over three or four rounds.</p><p class="t">Brier score against a base rate and the same model with no scaffold.</p></div>
+<h3 style="margin-top:32px">Design rules</h3>
+<ul class="plain">
+<li>Every claim shows its upstream source, as Belfer's statecraft framework recommends.</li>
+<li>The tool lays out options and trade-offs. The choice stays with the team.</li>
+<li>Internal analysis only. It never drafts messages to the counterpart, since PieArena found models differ widely in judge-assessed deception.</li>
+<li>Sensitive but unclassified to start, which is where StateChat stops.</li>
+</ul>
+<p class="src">Sources: <a href="https://www.belfercenter.org/research-analysis/conceptual-framework-ai-augmented-statecraft">A Conceptual Framework for AI-Augmented Statecraft</a>, Charlie Pozniak, Belfer Center for Science and International Affairs, August 2026; <a href="https://arxiv.org/abs/2602.05302">PieArena: Frontier Language Agents Achieve MBA-Level Negotiation Performance and Reveal Novel Behavioral Differences</a>, Chris Zhu et al., arXiv, February 2026, p. 1; Department of State Generative AI Playbook, U.S. Department of State, July 2026, p. 3.</p>
+</div></section>
+
+<section class="slide s3" id="resources"><div class="in">
+<h2>Resource analysis tool</h2>
+<p>For an allocator such as NBIM's risk staff, with the Ministry of Finance as a second reader.</p>
+</div></section>
+
+<style>
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
+.ctl button{font:500 15px "Red Hat Text",sans-serif;min-height:44px;padding:0 16px;background:transparent;color:var(--mute);border:1px solid var(--line);cursor:pointer}
+.ctl button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ctl button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.ctl small{color:var(--mute);font-size:13.5px;margin-left:auto}
+#map{display:block;width:100%;min-width:760px;height:auto}
+#map .n rect{fill:#16214a;stroke:#3b4fd8;stroke-width:1.2}
+#map .n text{fill:var(--ink);font:500 14.5px "Red Hat Text",sans-serif}
+#map .n .sub{fill:var(--mute);font-size:12.5px}
+#map .t rect{fill:none;stroke:var(--yel);stroke-dasharray:4 3}
+#map .t text{fill:var(--yel);font:700 14px "Red Hat Text",sans-serif}
+#map .e{stroke:#3a4a8a;stroke-width:1.6;fill:none}
+#map .hold rect{fill:none;stroke:var(--teal)}
+#map .hold text{fill:var(--teal);font:700 14px "Red Hat Text",sans-serif}
+#map .lab{fill:var(--mute);font:500 12.5px "Red Hat Text",sans-serif}
+#map .e,#map rect{transition:stroke .25s,fill .25s,opacity .25s}
+#map.lapse .hit rect{fill:#3a1a22;stroke:var(--red);stroke-width:2}
+#map.lapse .e.hit{stroke:var(--red);stroke-width:2.6}
+#map.lapse .e:not(.hit){opacity:.35}
+#map.lapse .n:not(.hit){opacity:.55}
+#note{color:var(--soft);font-size:15px;margin:10px 0 0;min-height:3.2em}
+</style>
+<section class="band"><div class="in">
+<h2>Sample view</h2>
+<div class="ctl" role="group" aria-label="Scenario">
+<button id="b-ext" aria-pressed="true">Truce extended</button>
+<button id="b-lap" aria-pressed="false">Truce lapses Jan 10</button>
+<small>Illustrative path on a simplified map, not a forecast</small>
+</div>
+<div class="scroll">
+<svg id="map" viewBox="0 0 960 400" role="img" aria-label="Simplified dependency map of the AI accelerator supply chain, from government measures through inputs, fabrication, memory and packaging, accelerators, cloud and frontier labs, with exposed holdings and budget lines">
+<g class="lab"><text x="20" y="128">Inputs</text><text x="222" y="128">Fabrication</text><text x="404" y="128">Memory and packaging</text><text x="596" y="128">Accelerators</text><text x="782" y="128">Compute and labs</text></g>
+<path class="e hit" d="M120 70 V150"/>
+<path class="e" d="M600 70 C600 100 140 120 120 230"/>
+<path class="e" d="M600 70 C560 110 520 120 470 150"/>
+<path class="e hit" d="M190 172 C220 172 230 200 240 205"/>
+<path class="e hit" d="M190 172 C300 160 360 160 410 165"/>
+<path class="e hit" d="M190 172 C220 200 220 360 240 365"/>
+<path class="e" d="M190 252 C215 252 225 215 240 210"/>
+<path class="e" d="M190 342 C215 342 225 225 240 215"/>
+<path class="e" d="M190 342 C215 342 225 360 240 360"/>
+<path class="e hit" d="M372 210 C520 210 540 210 610 210"/>
+<path class="e hit" d="M562 165 C585 165 592 200 610 205"/>
+<path class="e" d="M562 255 C585 255 592 220 610 215"/>
+<path class="e" d="M372 360 C480 360 540 360 610 360"/>
+<path class="e hit" d="M740 210 H790"/>
+<path class="e" d="M740 360 H790"/>
+<path class="e hit" d="M675 232 V262" stroke-dasharray="4 3"/>
+<path class="e hit" d="M865 232 V262" stroke-dasharray="4 3"/>
+<path class="e" d="M675 302 V338" stroke-dasharray="4 3"/>
+<path class="e" d="M865 302 V338" stroke-dasharray="4 3"/>
+<g class="t hit"><rect x="20" y="30" width="200" height="40"/><text x="34" y="56">China mineral controls</text></g>
+<g class="t"><rect x="500" y="30" width="200" height="40"/><text x="522" y="56">US export controls</text></g>
+<g class="n hit"><rect x="20" y="150" width="170" height="44"/><text x="32" y="171">Critical minerals</text><text class="sub" x="32" y="187">gallium, germanium</text></g>
+<g class="n"><rect x="20" y="230" width="170" height="44"/><text x="32" y="251">Lithography</text><text class="sub" x="32" y="267">Netherlands</text></g>
+<g class="n"><rect x="20" y="320" width="170" height="44"/><text x="32" y="341">Deposition and etch</text><text class="sub" x="32" y="357">US, Japan</text></g>
+<g class="n hit"><rect x="240" y="188" width="132" height="44"/><text x="252" y="209">Leading-edge fab</text><text class="sub" x="252" y="225">Taiwan</text></g>
+<g class="n hit"><rect x="240" y="338" width="132" height="44"/><text x="252" y="359">Domestic fab</text><text class="sub" x="252" y="375">China</text></g>
+<g class="n hit"><rect x="410" y="143" width="152" height="44"/><text x="422" y="164">HBM memory</text><text class="sub" x="422" y="180">Korea, US</text></g>
+<g class="n"><rect x="410" y="233" width="152" height="44"/><text x="422" y="254">Advanced packaging</text><text class="sub" x="422" y="270">Taiwan</text></g>
+<g class="n hit"><rect x="610" y="188" width="130" height="44"/><text x="622" y="209">US accelerators</text><text class="sub" x="622" y="225">GPUs, custom chips</text></g>
+<g class="n"><rect x="610" y="338" width="130" height="44"/><text x="622" y="359">CN accelerators</text><text class="sub" x="622" y="375">domestic chips</text></g>
+<g class="n hit"><rect x="790" y="188" width="150" height="44"/><text x="802" y="209">US cloud and labs</text><text class="sub" x="802" y="225">frontier training</text></g>
+<g class="n"><rect x="790" y="338" width="150" height="44"/><text x="802" y="359">CN cloud and labs</text><text class="sub" x="802" y="375">frontier training</text></g>
+<g class="hold hit"><rect x="610" y="262" width="330" height="40"/><text x="624" y="287">Exposed holdings and budget lines</text></g>
+</svg>
+</div>
+<p id="note">Waivers and suspensions stay in place to the next deadline. Exposure stays at the baseline.</p>
+</div></section>
+
+<style>
+.figs p{margin:0;padding:12px 0;border-top:1px solid var(--line);font-size:15.5px;color:var(--soft)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 22px;margin:6px 0 4px}
+.steps div{padding-top:12px;border-top:1px solid var(--line)}
+.steps p{font-size:15px;color:var(--soft);margin:0}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt"><div class="in">
+<h2>Features</h2>
+<div class="fhead"><span>Feature</span><span>What it does</span><span>How we test it</span></div>
+<div class="feat"><h3>Geopolitical stress test</h3><p>Runs a portfolio, budget or set of compute contracts through live scenarios such as a lapse of the truce, new sanctions or a Taiwan crisis, and shows the path through the map behind each loss.</p><p class="t">Replay past truce events from Busan onward and compare predicted exposure with how the affected holdings moved.</p></div>
+<div class="feat"><h3>Reaction forecast</h3><p>Predicts how other governments respond to an exclusion or divestment before the fund acts.</p><p class="t">Score against US responses to past exclusions, starting with Caterpillar.</p></div>
+<div class="feat"><h3>Fiscal baseline</h3><p>Produces revenue and spending baselines, including the fund transfer under the fiscal rule. An entry point for a ministry with no public AI use.</p><p class="t">Compare with the Ministry of Finance's published figures.</p></div>
+
+<h2 style="margin-top:44px">How it works</h2>
+<div class="steps">
+<div><h3>Map</h3><p>A dated graph of firms, facilities, countries and government measures, each link tagged confirmed, reported or inferred.</p></div>
+<div><h3>Link</h3><p>Each holding maps to the firm and the suppliers, facilities and countries it depends on.</p></div>
+<div><h3>Shock</h3><p>A scenario cuts or throttles nodes. Loss spreads downstream, weighted by share of input and how easily it can be replaced.</p></div>
+<div><h3>Rank</h3><p>Exposed holdings for each scenario, with inferred links carrying wider ranges.</p></div>
+</div>
+
+<h2 style="margin-top:44px">NBIM case</h2>
+<div class="two">
+<div class="figs">
+<p>A fragmented world of sweeping tariffs and retaliation would take <b>37%</b> off the fund.</p>
+<p>An AI correction would take <b>35%</b> off the fund, with equities down <b>53%</b>.</p>
+<p>Seven of the ten largest holdings are US tech firms, and the ten were <b>21.3%</b> of equities at end-2025.</p>
+</div>
+<div><p style="color:var(--soft)">Both of NBIM's largest scenarios run through the AI supply chain and US-China relations, and both are set once a year with its annual results. This tool reruns whenever the scenario changes, which matters while the truce is renewed in two-month steps.</p></div>
+</div>
+<p class="src">Sources: <a href="https://www.ipe.com/news/norways-swf-manager-sees-increased-risk-of-ai-correction/10134880.article">Norway's SWF manager sees increased risk of AI correction</a>, IPE, 2026; <a href="https://www.norges-bank.no/en/news-events/news/Speeches/2026/2026-05-05-hearing-tangen">Tangen: Norges Bank's management of the Government Pension Fund Global</a>, Nicolai Tangen, opening statement to the Storting's Standing Committee on Finance and Economic Affairs, Norges Bank, May 5, 2026.</p>
+</div></section>
+
+<section class="slide s2" id="models"><div class="in">
+<h2>Models to use</h2>
+<p>Neither tool is tied to one model. A router swaps the base model as new releases land.</p>
+</div></section>
+
+<style>
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;margin-bottom:30px}
+.roles div{padding-top:14px;border-top:1px solid var(--line)}
+.roles p{font-size:15.5px;color:var(--soft)}
+@media(max-width:760px){.roles{grid-template-columns:minmax(0,1fr)}}
+#cands td:first-child{font-weight:700;white-space:nowrap}
+#cands .x td{color:var(--mute)}
+.cons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;margin-top:30px}
+.cons div{padding:16px 0;border-top:1px solid var(--line)}
+.cons p{font-size:15.5px;color:var(--soft);margin:0}
+@media(max-width:760px){.cons{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band"><div class="in">
+<h2>Roles</h2>
+<div class="roles">
+<div><h3>Primary model</h3><p>Runs the briefs, forecasts, stress tests and final drafts. Needs to be a frontier model with a route into federal purchasing.</p></div>
+<div><h3>Cross-check model</h3><p>Runs the same jobs in parallel to expose bias. In the CFPD benchmark, models recommended less escalatory actions for China and Russia than for the US and UK. In later CSIS work, DeepSeek and Qwen picked a nuclear-threat option about 20% of the time.</p></div>
+<div><h3>Extraction model</h3><p>Reads readouts, filings and notices at volume. Should be cheap and self-hosted, which also opens a path to a classified version.</p></div>
+</div>
+<h2>Candidates</h2>
+<div class="scroll">
+<table id="cands" class="stack">
+<thead><tr><th>Model</th><th>Developer, release</th><th>Weights</th><th>Federal route and constraints</th><th>Use</th></tr></thead>
+<tbody>
+<tr><td>GPT-6.2 Astra</td><td>OpenAI, Nov 17, 2026</td><td>Closed</td><td>OneGov deal from Oct 1, 2026, with discounted usage-based access including in FedRAMP-authorized environments</td><td>Primary for US government users</td></tr>
+<tr><td>Gemini 4 Neon or Carbon</td><td>Google, Nov 2026</td><td>Closed</td><td>Gemini for Government OneGov offer, stated as valid through 2026; renewal not yet public</td><td>Alternate primary</td></tr>
+<tr><td>Claude Opus 5.5</td><td>Anthropic, Sep 22, 2026</td><td>Closed</td><td>Pentagon designation upheld by the D.C. Circuit; civilian use protected for now by a California ruling</td><td>Primary for users outside the Pentagon, such as NBIM</td></tr>
+<tr><td>Qwen3.8-2.4T-A95B</td><td>Alibaba, weights Aug 2026</td><td>Open, custom license</td><td>No federal route; would fall under the No Adversarial AI Act if enacted</td><td>Cross-check, self-hosted by Augur</td></tr>
+<tr><td>Kimi K3</td><td>Moonshot AI, weights Jul 27, 2026</td><td>Open, Kimi K3 License</td><td>Same as Qwen</td><td>Alternate cross-check</td></tr>
+<tr class="x"><td>DeepSeek V4 family</td><td>DeepSeek</td><td>Open</td><td>Barred: DHS order of Oct 19, 2026 covers products built on DeepSeek technology</td><td>Exclude</td></tr>
+<tr><td>Nemotron 3 Ultra</td><td>NVIDIA, 2026</td><td>Open, with training data</td><td>Self-hosted; no vendor dependency</td><td>Extraction; base for a classified version</td></tr>
+<tr><td>gpt-oss-120b</td><td>OpenAI, Aug 2025</td><td>Open, Apache 2.0</td><td>Self-hosted; runs on a single 80 GB GPU</td><td>Low-cost extraction fallback</td></tr>
+</tbody>
+</table>
+</div>
+<div class="cons">
+<div><h3>Training cutoffs</h3><p>The backtest freezes at September 1, 2026 and scores against events through November 9. A model trained on data past September 1 has seen the outcomes, so it can only be scored on the live tests. We need every candidate's cutoff before week 3.</p></div>
+<div><h3>Federal purchasing</h3><p>Government users buy through OneGov and FedRAMP. OpenAI's deal runs 27 months from October 1, 2026, while Google's offer was set to run through 2026. GPT-6.2 Astra is the safer default for a State or Treasury pilot today.</p></div>
+<div><h3>Single-provider risk</h3><p>Claude's federal status is split across two courts. About half of NBIM's 700 staff build their own tools on Claude, so Opus 5.5 is the natural primary there, with a second model run alongside.</p></div>
+<div><h3>Chinese models</h3><p>The DHS order names DeepSeek and software built on it, not Qwen or Kimi. The No Adversarial AI Act, introduced in June 2025, would bar all PRC-origin models from executive agencies with research exceptions. The cross-check runs only in Augur's environment, and a government user receives the comparison report alone.</p></div>
+</div>
+<h3 style="margin-top:30px">Testing each model</h3>
+<ul class="plain">
+<li>Extraction accuracy against a hand-built reference ledger and map.</li>
+<li>Brier score on the backtest, where the cutoff allows, against a base rate and the bare model.</li>
+<li>An escalation probe on CFPD-style prompts with the actor swapped between the US and China.</li>
+<li>Share of claims with a working source link, and cost and time per update.</li>
+</ul>
+<p style="margin-top:14px;color:var(--soft)">Both tools draw on the same candidates. The resource analysis tool's heaviest job is extraction for the dependency map, so the self-hosted models matter more there.</p>
+<p class="src">Sources: <a href="https://help.openai.com/en/articles/9624314-model-release-notes">Model Release Notes</a>, OpenAI, entry for November 17, 2026; <a href="https://www.gsa.gov/about-gsa/newsroom/news-releases/gsa-expands-onegov-ai-offerings-with-discounted-openais-chatgpt-09102026">GSA Expands OneGov AI Offerings with Discounted, Consumption-Based Access to OpenAI's ChatGPT</a>, U.S. General Services Administration, September 10, 2026; <a href="https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-november-2026/">The latest AI news we announced in November 2026</a>, Google, December 3, 2026; <a href="https://www.gsa.gov/about-gsa/newsroom/news-releases/gsa-google-announce-gemini-onegov-agreement-08212025">GSA, Google Announce Transformative 'Gemini for Government' OneGov Agreement</a>, U.S. General Services Administration, August 21, 2025; <a href="https://www.anthropic.com/news/claude-opus-5-5">Introducing Claude Opus 5.5</a>, Anthropic, September 22, 2026; <a href="https://courthousenews.com/dc-circuit-finds-pentagon-justified-in-labeling-anthropic-supply-chain-risk/">D.C. Circuit finds Pentagon justified in labeling Anthropic supply chain risk</a>, Courthouse News Service, September 25, 2026; <a href="https://www.npr.org/2026/03/26/nx-s1-5762971/judge-temporarily-blocks-trump-administrations-anthropic-ban">Judge temporarily blocks Trump administration's Anthropic ban</a>, NPR, March 26, 2026; <a href="https://www.thestar.com.my/tech/tech-news/2026/03/24/norway-wealth-fund-moves-towards-some-ai-driven-decisions-but-with-humans-in-control">Norway wealth fund moves towards some AI-driven decisions but with humans in control</a>, Gwladys Fouche, Reuters via The Star, March 24, 2026; <a href="https://www.alibabacloud.com/blog/alibaba-unveils-qwen3-8-27b-and-releases-weights-of-qwen3-8-flagship-model_603463">Alibaba Unveils Qwen3.8-27B and Releases Weights of Qwen3.8 Flagship Model</a>, Alibaba Cloud, August 2026; <a href="https://news.bloomberglaw.com/artificial-intelligence/chinas-moonshot-to-release-breakthrough-ai-model-for-download">China's Moonshot Releases Breakthrough AI Model for Download</a>, Bloomberg, July 27, 2026; <a href="https://techcrunch.com/2026/10/20/us-orders-federal-agencies-to-remove-chinas-deepseek-ai-from-their-systems/">US orders federal agencies to remove China's DeepSeek AI from their systems</a>, TechCrunch, October 20, 2026; <a href="https://www.executivegov.com/articles/bipartisan-bill-foreign-adversary-ai-tools-government-use">Bipartisan Bill Seeks to Ban Government Use of Foreign Adversary AI Tools</a>, Miles Jamison, ExecutiveGov, June 26, 2025; <a href="https://research.nvidia.com/labs/nemotron/Nemotron-3-Ultra/">NVIDIA Nemotron 3 Ultra</a>, NVIDIA Research, 2026; <a href="https://openai.com/index/introducing-gpt-oss/">Introducing gpt-oss</a>, OpenAI, August 5, 2025; <a href="https://arxiv.org/abs/2503.06263">Critical Foreign Policy Decisions (CFPD) Benchmark</a>, Benjamin Jensen et al., CSIS and Scale AI, March 2025, p. 1; <a href="https://www.csis.org/analysis/ai-escalation-danger-trump-and-xi-must-address">The AI Escalation Danger Trump and Xi Must Address</a>, Benjamin Jensen and Yasir Atalan, CSIS, 2026.</p>
+</div></section>
+
+
+<script>
+{
+const map=document.getElementById('map');
+const bExt=document.getElementById('b-ext');
+const bLap=document.getElementById('b-lap');
+const note=document.getElementById('note');
+const txt={
+ext:'Waivers and suspensions stay in place to the next deadline. Exposure stays at the baseline.',
+lap:'If the truce lapses, China could end its critical-mineral waivers. The shock runs through fabrication and memory to US accelerators and cloud, and from there to the holdings and budget lines that depend on them.'
+};
+function set(k){
+map.classList.toggle('lapse',k==='lap');
+bExt.setAttribute('aria-pressed',k==='ext');
+bLap.setAttribute('aria-pressed',k==='lap');
+note.textContent=txt[k];
+}
+bExt.addEventListener('click',()=>set('ext'));
+bLap.addEventListener('click',()=>set('lap'));
+}
+</script>
+</body>
+</html>
